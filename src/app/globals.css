@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* ── Self‑hosted fonts (CSP compliant) ─────────────────────────── */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Khaima Design Tokens ──────────────────────────────────────── */
+:root {
+  --zellige:    #2B2622;
+  --zellige-l:  #3f3835;
+  --terra:      #B5552F;
+  --terra-d:    #8C3E1E;
+  --sand:       #E8D9C0;
+  --sand-d:     #C8B89A;
+  --brass:      #C6A87A;
+  --brass-l:    #d4ba8a;
+  --atlas:      #1F4D5C;
+  --plaster:    #FDFBF7;
+  --plaster-d:  #EDE4D4;
+  --mid:        #5a4f48;
+  --muted:      #8a7a6a;
+  --charcoal:   #1A1A1A;
+
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-s: 'DM Sans', system-ui, sans-serif;
+
+  --background: var(--plaster);
+  --foreground: var(--charcoal);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-s);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-d);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-s);
+}
+
+/* ── Preserved animations ───────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* ── Khaima Navigation Overrides ───────────────────────────────── */
+/* Fixed top nav, dark background, brass accents, sharp corners */
+nav,
+header {
+  background: var(--zellige) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+nav a,
+header a {
+  color: rgba(247,241,232,0.7) !important;
+  font-family: var(--font-s) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  font-weight: 500 !important;
+  transition: color 0.15s !important;
+}
+nav a:hover,
+header a:hover {
+  color: var(--plaster) !important;
+}
+/* Brass-colored active link / logo */
+.nav-logo,
+header a[href="/"],
+header a[href="/fr.html"] {
+  color: var(--brass) !important;
+  font-family: var(--font-d) !important;
+  font-size: 24px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+}
+/* CTA button – terra, sharp */
+.nav-cta,
+header a[href*="wa.me"],
+header button.bg-green-600 {
+  background: var(--terra) !important;
+  color: var(--plaster) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  padding: 8px 22px !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+.nav-cta:hover,
+header a[href*="wa.me"]:hover,
+header button.bg-green-600:hover {
+  background: var(--terra-d) !important;
+}
+/* Language switcher – brass active */
+.lang-sw button.active,
+header a[href*="fr.html"] {
+  color: var(--brass) !important;
+}
