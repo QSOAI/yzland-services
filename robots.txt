@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow: /
+
+Sitemap: https://main.yzland-travel.pages.dev/sitemap.xml
